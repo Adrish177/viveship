@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b84ff" />
+  <title>The Last-Minute Life Saver — Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>The Last-Minute Life Saver</h1>
+      <p class="lead">Turn looming deadlines into short, confident wins. Handcrafted for quick demos.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#tasks">Try the demo</a>
+        <a class="btn ghost" href="#features">Why it works</a>
+      </div>
+      <div class="hero-stats">
+        <article>
+          <span>Fast setup</span>
+          <p>Start with sample tasks or your own list in seconds.</p>
+        </article>
+        <article>
+          <span>Clear focus</span>
+          <p>See the highest-priority task first and move quickly.</p>
+        </article>
+        <article>
+          <span>Polished demo</span>
+          <p>Designed to impress judges with tidy, human-crafted UX.</p>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel add-panel" id="tasks">
+      <div class="panel-head">
+        <h2>Quick Add</h2>
+        <p class="muted">Add a task, set a due time, and let the assistant recommend what to do next.</p>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <input id="task-title" placeholder="Task title — e.g. Finish slides for interview" required />
+        <div class="row">
+          <input id="task-due" type="datetime-local" />
+          <select id="task-estimate">
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">1 hour</option>
+            <option value="120">2 hours</option>
+          </select>
+        </div>
+        <div class="row actions-row">
+          <button type="submit" class="btn primary">Add task</button>
+          <button type="button" id="load-samples" class="btn ghost">Load sample tasks</button>
+        </div>
+      </form>
+
+      <div class="panel-body">
+        <h3 class="panel-title">Tasks</h3>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </section>
+
+    <aside class="panel side-panel">
+      <div class="panel-head">
+        <h3>Suggestions</h3>
+        <p class="muted">Deterministic, human-authored rules — no external AI calls.</p>
+      </div>
+      <div id="suggestions" class="suggestions"></div>
+      <div class="side-actions">
+        <button id="focus-next" class="btn primary">Start next</button>
+        <button id="clear-completed" class="btn ghost">Clear completed</button>
+      </div>
+      <div class="notice-card">
+        <strong>Demo-ready mode</strong>
+        <p>Built with crisp interactions and no external AI dependencies. Perfect for a polished hackathon pitch.</p>
+      </div>
+      <div class="features" id="features">
+        <h4>Features</h4>
+        <ul>
+          <li>Human-written prioritization rules</li>
+          <li>Quick-add + sample tasks</li>
+          <li>Installable PWA for demo judges</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <small>Hackathon prototype — handcrafted by Team Vibeship.</small>
+      <small class="muted">Open the demo and try the "Start next" action.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./sw.js').catch(()=>{/* registration failed */})
+    }
+  </script>
+</body>
+</html>

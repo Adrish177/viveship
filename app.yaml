@@ -1,0 +1,8 @@
+runtime: nodejs20
+service: default
+instance_class: F1
+env: standard
+handlers:
+  - url: /.*/
+    secure: always
+    script: auto
